@@ -1,0 +1,37 @@
+#!/bin/sh
+
+case "$1" in
+  start)
+    echo "Mobil Linux UI inditasa..."
+    export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+    export XDG_RUNTIME_DIR=/tmp/wayland
+    export TZ="CET-1CEST,M3.5.0,M10.5.0/3"
+
+    mkdir -p /tmp/wayland
+    chmod 0700 /tmp/wayland
+
+    if [ -e /dev/dri/card0 ]; then
+        /usr/bin/weston --config=/etc/xdg/weston/weston.ini >/var/log/weston.log 2>&1 &
+        
+        # Megvarjuk, amig a Weston letrehozza a wayland-1 socketet (max 5 mp)
+        for i in $(seq 1 50); do
+            if [ -S /tmp/wayland/wayland-1 ]; then
+                break
+            fi
+            sleep 0.1
+        done
+
+        export WAYLAND_DISPLAY=wayland-1
+        /usr/bin/mobil_ui >/var/log/mobil_ui.log 2>&1 &
+    fi
+    ;;
+  stop)
+    killall mobil_ui weston 2>/dev/null
+    ;;
+  *)
+    echo "Hasznalat: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+
+exit 0
