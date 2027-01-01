@@ -41,7 +41,7 @@ Külső grafikus keretrendszerek (GTK/Qt) nélkül, **közvetlenül a Wayland kl
 
 ## Projekt felépítése (Repository Structure)
 ```text
-mobile-linux-wayland-ui/
+mobil-linux-wayland-ui/
 ├── src/
 │   ├── mobil_ui.c                   # Főprogram, Wayland eseményhurok és UI állapotgép
 │   ├── gfx.h                        # Alacsony szintű grafikai rajzolófüggvények (wl_shm)
