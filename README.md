@@ -33,7 +33,7 @@ Külső grafikus keretrendszerek (GTK/Qt) nélkül, **közvetlenül a Wayland kl
 | :---: | :---: | :---: |
 | ![Képernyőzár](screenshots/01-lockscreen.png) | ![Rendszerfigyelő](screenshots/03-sysinfo.png) | ![Hálózat](screenshots/04-network.png) |
 
-| Számológép | Energia és rendszer | Rendszerinfo |
+| Energia és rendszer | Számológép | Rendszerinfo |
 | :---: | :---: | :---: |
 | ![Számológép](screenshots/05-calc.png) | ![Energia](screenshots/06-power.png) | ![Info](screenshots/07-info.png) |
 
